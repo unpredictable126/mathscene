@@ -1,0 +1,70 @@
+{
+  "mathscene": 1,
+  "title": {
+    "en": "Riemann Sums & Definite Integrals",
+    "zh": "黎曼和与定积分"
+  },
+  "description": {
+    "en": "Approximate the area under f(x) = sin(x) + 1.5 on [0, 3]. Increase n or switch between Left, Right, Midpoint, and Trapezoid rules.",
+    "zh": "用矩形或梯形逼近 f(x) = sin(x) + 1.5 在 [0, 3] 上的面积。增大 n 或切换左、右、中点与梯形法则观察误差变化。"
+  },
+  "lang": "en",
+  "view": {
+    "x": [-0.3, 3.3],
+    "y": [-0.2, 2.8]
+  },
+  "params": {
+    "n": {
+      "min": 1,
+      "max": 60,
+      "step": 1,
+      "value": 6,
+      "label": { "en": "n", "zh": "分段数 n" },
+      "animate": true
+    }
+  },
+  "component": {
+    "type": "riemann",
+    "fn": "sin(x) + 1.5",
+    "from": 0,
+    "to": 3,
+    "n": "n",
+    "method": "mid",
+    "why": {
+      "en": "As n grows, the subinterval width Δx = (b − a)/n shrinks toward 0. Midpoint and Trapezoid rules cancel linear errors, converging at O(1/n²) instead of O(1/n).",
+      "zh": "随着分段数 n 增大，子区间宽度 Δx = (b − a)/n 趋于 0。中点法与梯形法会抵消一阶线性误差，收敛速度达到 O(1/n²)，明显快于左/右矩形的 O(1/n)。"
+    }
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Start with n = 6: coarse rectangles leave visible gaps above and below the curve.",
+        "zh": "从 n = 6 开始：较宽的矩形在曲线上下留下明显的误差区域。"
+      },
+      "set": { "n": 6 }
+    },
+    {
+      "text": {
+        "en": "Jump to n = 30: the error drops rapidly as Δx becomes 5× smaller.",
+        "zh": "调到 n = 30：随着 Δx 缩小为五分之一，绝对误差迅速下降。"
+      },
+      "set": { "n": 30 }
+    }
+  ],
+  "quiz": {
+    "question": {
+      "en": "For a strictly increasing function on [a, b], how does the Left Riemann sum compare to the exact integral?",
+      "zh": "对于区间 [a, b] 上严格单调递增的函数，左矩形黎曼和与真实定积分相比如何？"
+    },
+    "choices": [
+      { "en": "Always underestimates (smaller)", "zh": "总是偏小（低估）" },
+      { "en": "Always overestimates (larger)", "zh": "总是偏大（高估）" },
+      { "en": "Always exact", "zh": "总是完全相等" }
+    ],
+    "answer": 0,
+    "explain": {
+      "en": "On each subinterval, the left endpoint has the smallest function value, so every rectangle lies completely under the curve.",
+      "zh": "在每个子区间上，左端点的函数值最小，因此每个矩形都完全落在曲线下方。"
+    }
+  }
+}

@@ -1,0 +1,210 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Playground — MathScene</title>
+  <style id="ms-style">/* @css */</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap top-inner">
+      <a class="identity" href="index.html">
+        <span class="logo" aria-hidden="true">∫</span>
+        <strong>MathScene</strong>
+        <span class="subbrand" id="ms-subbrand">Verified Math Visuals</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" id="nav-gallery">Gallery</a>
+        <a href="playground.html" aria-current="page" id="nav-playground">Playground</a>
+        <a href="https://github.com/unpredictable126/mathscene" target="_blank" rel="noopener">GitHub</a>
+        <button type="button" class="button outline" id="pg-lang">中文</button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div class="intro-copy">
+        <h1 id="pg-title">Scene Playground</h1>
+        <p class="ms-lead" id="pg-sub">Paste any AI-generated MathScene JSON to validate, preview live, or export a standalone offline HTML.</p>
+      </div>
+      <div class="demo-tools">
+        <button type="button" class="button soft" id="pg-copy-prompt">Copy AI Prompt</button>
+        <button type="button" class="button outline" id="pg-copy-link">Copy Share Link</button>
+        <button type="button" class="button dark" id="pg-download">Download Standalone HTML</button>
+      </div>
+    </div>
+    <div class="pg-layout">
+      <section class="panel pg-editor-card">
+        <div class="pg-toolbar">
+          <select id="pg-ex-select" class="pg-select" aria-label="Load example"></select>
+        </div>
+        <textarea id="pg-json" class="pg-textarea" spellcheck="false" aria-label="Scene JSON"></textarea>
+        <div id="pg-status" class="pg-status ok"></div>
+      </section>
+      <section class="pg-preview">
+        <div id="pg-root"></div>
+      </section>
+    </div>
+  </main>
+  <script id="ms-examples" type="application/json">/* @examples */</script>
+  <script id="ms-prompts" type="application/json">/* @prompts */</script>
+  <script id="ms-runtime">/* @js */</script>
+  <script>
+    (function () {
+      var examples = JSON.parse(document.getElementById('ms-examples').textContent);
+      var prompts = {};
+      try { prompts = JSON.parse(document.getElementById('ms-prompts').textContent); } catch (e) {}
+
+      var textarea = document.getElementById('pg-json');
+      var statusEl = document.getElementById('pg-status');
+      var selectEl = document.getElementById('pg-ex-select');
+      var previewEl = document.getElementById('pg-root');
+      var langBtn = document.getElementById('pg-lang');
+      var copyPromptBtn = document.getElementById('pg-copy-prompt');
+      var copyLinkBtn = document.getElementById('pg-copy-link');
+      var downloadBtn = document.getElementById('pg-download');
+
+      var lang = 'en';
+      var currentRaw = null;
+      var debounceTimer = null;
+
+      function encodeB64Url(obj) {
+        var bytes = new TextEncoder().encode(JSON.stringify(obj));
+        var bin = '';
+        for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+
+      function decodeB64Url(str) {
+        var b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4) b64 += '=';
+        var bin = atob(b64);
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return JSON.parse(new TextDecoder().decode(bytes));
+      }
+
+      function populateExamples() {
+        var t = window.MathScene.I18N[lang];
+        selectEl.innerHTML = '<option value="">' + t.pgLoadEx + '</option>';
+        Object.keys(examples).forEach(function (name) {
+          var opt = document.createElement('option');
+          opt.value = name;
+          opt.textContent = window.MathScene.pickText(examples[name].title, lang) + ' (' + name + ')';
+          selectEl.appendChild(opt);
+        });
+      }
+
+      function syncChrome() {
+        var t = window.MathScene.I18N[lang];
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+        document.getElementById('ms-subbrand').textContent = t.subbrand;
+        document.getElementById('nav-gallery').textContent = t.gallery;
+        document.getElementById('nav-playground').textContent = t.playground;
+        document.getElementById('pg-title').textContent = t.pgTitle;
+        document.getElementById('pg-sub').textContent = t.pgSubtitle;
+        copyPromptBtn.textContent = t.pgCopyPrompt;
+        copyLinkBtn.textContent = t.pgCopyLink;
+        downloadBtn.textContent = t.pgDownload;
+        langBtn.textContent = t.langSwitch;
+        populateExamples();
+      }
+
+      function validateAndRender() {
+        var t = window.MathScene.I18N[lang];
+        var parsed;
+        try {
+          parsed = JSON.parse(textarea.value);
+        } catch (err) {
+          currentRaw = null;
+          statusEl.className = 'pg-status err';
+          statusEl.textContent = 'JSON syntax error: ' + err.message;
+          return;
+        }
+        var res = window.MathScene.validate(parsed);
+        if (!res.ok) {
+          currentRaw = null;
+          statusEl.className = 'pg-status err';
+          statusEl.innerHTML = '<strong>' + t.pgErrors + ' (' + res.errors.length + ')</strong><ul>' +
+            res.errors.map(function (e) {
+              return '<li><code>' + (e.path || 'root') + '</code>: ' + e.message + '</li>';
+            }).join('') + '</ul>';
+          return;
+        }
+        currentRaw = parsed;
+        statusEl.className = 'pg-status ok';
+        statusEl.textContent = t.pgValid;
+        window.MathScene.mount(previewEl, parsed, { lang: lang, showLang: false });
+      }
+
+      textarea.addEventListener('keydown', function (e) {
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          var start = textarea.selectionStart;
+          var end = textarea.selectionEnd;
+          textarea.value = textarea.value.slice(0, start) + '  ' + textarea.value.slice(end);
+          textarea.selectionStart = textarea.selectionEnd = start + 2;
+        }
+      });
+
+      textarea.addEventListener('input', function () {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(validateAndRender, 300);
+      });
+
+      selectEl.addEventListener('change', function () {
+        var name = selectEl.value;
+        if (!name || !examples[name]) return;
+        textarea.value = JSON.stringify(examples[name], null, 2);
+        validateAndRender();
+      });
+
+      langBtn.addEventListener('click', function () {
+        lang = lang === 'en' ? 'zh' : 'en';
+        syncChrome();
+        validateAndRender();
+      });
+
+      copyPromptBtn.addEventListener('click', function () {
+        var p = prompts[lang] || prompts.en || '';
+        if (navigator.clipboard && p) navigator.clipboard.writeText(p).catch(function () {});
+        var t = window.MathScene.I18N[lang];
+        copyPromptBtn.textContent = t.copied;
+        setTimeout(function () { copyPromptBtn.textContent = window.MathScene.I18N[lang].pgCopyPrompt; }, 1400);
+      });
+
+      copyLinkBtn.addEventListener('click', function () {
+        if (!currentRaw) return;
+        var url = location.href.split('#')[0].replace(/playground\.html$/, 'scene.html') + '#s=' + encodeB64Url(currentRaw) + '&lang=' + lang;
+        if (navigator.clipboard) navigator.clipboard.writeText(url).catch(function () {});
+        var t = window.MathScene.I18N[lang];
+        copyLinkBtn.textContent = t.copied;
+        setTimeout(function () { copyLinkBtn.textContent = window.MathScene.I18N[lang].pgCopyLink; }, 1400);
+      });
+
+      downloadBtn.addEventListener('click', function () {
+        if (!currentRaw) return;
+        var html = window.MathScene.exportStandaloneHTML(currentRaw, lang);
+        var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'mathscene-custom.html';
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      });
+
+      // Init
+      var hash = new URLSearchParams(location.hash.replace(/^#/, ''));
+      var initScene = examples['stationary-points'];
+      if (hash.get('s')) {
+        try { initScene = decodeB64Url(hash.get('s')); } catch (e) {}
+      }
+      if (hash.get('lang') === 'zh') lang = 'zh';
+      textarea.value = JSON.stringify(initScene, null, 2);
+      syncChrome();
+      validateAndRender();
+    })();
+  </script>
+</body>
+</html>

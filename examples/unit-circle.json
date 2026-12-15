@@ -1,0 +1,63 @@
+{
+  "mathscene": 1,
+  "title": {
+    "en": "Unit Circle & Trig Waves",
+    "zh": "单位圆与三角函数"
+  },
+  "description": {
+    "en": "Connect the point (cos θ, sin θ) on the unit circle with the sine and cosine waves as θ sweeps from 0 to 2π.",
+    "zh": "把单位圆上的点 (cos θ, sin θ) 与正弦、余弦波形联动起来，观察 θ 从 0 转到 2π 时的投影变化。"
+  },
+  "lang": "en",
+  "params": {
+    "theta": {
+      "min": 0,
+      "max": 6.28,
+      "step": 0.02,
+      "value": 0.78,
+      "label": { "en": "θ (rad)", "zh": "角度 θ (弧度)" },
+      "animate": true
+    }
+  },
+  "component": {
+    "type": "unitCircle",
+    "angle": "theta",
+    "show": ["sin", "cos"],
+    "why": {
+      "en": "Rotating a unit radius by θ places its tip at (cos θ, sin θ). Unrolling θ horizontally produces the sine (height) and cosine (horizontal projection) waves.",
+      "zh": "把单位半径旋转 θ 角，端点坐标就是 (cos θ, sin θ)。将角度 θ 沿横轴展开，纵坐标投影就是正弦波，横坐标投影就是余弦波。"
+    }
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "At θ ≈ π/4 (0.78 rad), sin θ and cos θ are equal (≈ 0.71).",
+        "zh": "在 θ ≈ π/4（0.78 弧度）时，sin θ 与 cos θ 相等（约 0.71）。"
+      },
+      "set": { "theta": 0.78 }
+    },
+    {
+      "text": {
+        "en": "At θ ≈ π/2 (1.57 rad), sin θ reaches its peak 1 while cos θ crosses 0.",
+        "zh": "到达 θ ≈ π/2（1.57 弧度）时，sin θ 达到最大值 1，而 cos θ 穿过 0。"
+      },
+      "set": { "theta": 1.57 }
+    }
+  ],
+  "quiz": {
+    "question": {
+      "en": "At which angle in [0, 2π] is sin θ = −1?",
+      "zh": "在 [0, 2π] 范围内，哪个角度满足 sin θ = −1？"
+    },
+    "choices": [
+      { "en": "π/2", "zh": "π/2" },
+      { "en": "π", "zh": "π" },
+      { "en": "3π/2", "zh": "3π/2" }
+    ],
+    "answer": 2,
+    "explain": {
+      "en": "At 3π/2 (270°), the point on the unit circle is at the bottom (0, −1), so sin θ = −1.",
+      "zh": "在 3π/2（270°）处，单位圆上的点位于最底部 (0, −1)，因此 sin θ = −1。"
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "mathscene": 1,
+  "title": {
+    "en": "Stationary Points & Extrema",
+    "zh": "驻点与极值"
+  },
+  "description": {
+    "en": "Both f(x) = x² and g(x) = x³ have f′(0) = 0, yet only x² has a local minimum at 0. Drag the point to watch the derivative sign.",
+    "zh": "f(x) = x² 与 g(x) = x³ 在 x = 0 处导数都为 0，但只有 x² 在这里取极小值。拖动圆点观察导数符号变化。"
+  },
+  "lang": "en",
+  "view": {
+    "x": [-1.6, 1.6],
+    "y": [-1.8, 2.3]
+  },
+  "params": {
+    "a": {
+      "min": -1,
+      "max": 1,
+      "step": 0.01,
+      "value": -0.7,
+      "label": { "en": "x", "zh": "x" },
+      "animate": true
+    }
+  },
+  "component": {
+    "type": "tangent",
+    "fn": ["x^2", "x^3"],
+    "at": "a",
+    "why": {
+      "en": "f′(x₀) = 0 is a necessary condition for a differentiable extremum, not a sufficient one. An extremum requires f′ to change sign across x₀: for x², 2x goes from − to + (minimum); for x³, 3x² stays + on both sides (inflection).",
+      "zh": "f′(x₀) = 0 只是可导函数取极值的必要条件，不是充分条件。极值要求导数在 x₀ 两侧变号：x² 的导数 2x 从负变正（极小值），而 x³ 的导数 3x² 在两侧都为正（非极值）。"
+    }
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "At x = −0.70, x² is decreasing (f′ < 0) while x³ is already increasing (g′ > 0).",
+        "zh": "在 x = −0.70 处，x² 正在下降（f′ < 0），而 x³ 已经在上升（g′ > 0）。"
+      },
+      "set": { "a": -0.7 }
+    },
+    {
+      "text": {
+        "en": "At x = 0, both tangents are horizontal (slope = 0). Yet x³ never turned around!",
+        "zh": "到达 x = 0 时，两条切线都变成水平（斜率 = 0）。但 x³ 并没有改变增减方向！"
+      },
+      "set": { "a": 0 }
+    },
+    {
+      "text": {
+        "en": "At x = 0.70, both curves are increasing (slope > 0). Only x² changed sign at 0.",
+        "zh": "在 x = 0.70 处，两条曲线都在上升。只有 x² 的导数在 0 处发生了变号。"
+      },
+      "set": { "a": 0.7 }
+    }
+  ],
+  "quiz": {
+    "question": {
+      "en": "For f(x) = x⁴, f′(0) = 0. Does x⁴ have a local extremum at x = 0?",
+      "zh": "对于 f(x) = x⁴，也有 f′(0) = 0。它在 x = 0 处有极值吗？"
+    },
+    "choices": [
+      { "en": "Yes — local minimum (f′ goes − to +)", "zh": "有——极小值（导数由负变正）" },
+      { "en": "Yes — local maximum (f′ goes + to −)", "zh": "有——极大值（导数由正变负）" },
+      { "en": "No extremum (f′ keeps same sign)", "zh": "无极值（导数不变号）" }
+    ],
+    "answer": 0,
+    "explain": {
+      "en": "f′(x) = 4x³ is negative for x < 0 and positive for x > 0, so x = 0 is a local minimum.",
+      "zh": "f′(x) = 4x³ 在 x < 0 时为负、x > 0 时为正，因此 x = 0 是极小值。"
+    }
+  }
+}

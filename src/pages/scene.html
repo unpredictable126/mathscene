@@ -1,0 +1,112 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MathScene</title>
+  <style id="ms-style">/* @css */</style>
+</head>
+<body>
+  <header class="topbar" id="ms-topbar">
+    <div class="wrap top-inner">
+      <a class="identity" href="@base/index.html">
+        <span class="logo" aria-hidden="true">∫</span>
+        <strong>MathScene</strong>
+        <span class="subbrand" id="ms-subbrand">Verified Math Visuals</span>
+      </a>
+      <nav class="nav-links">
+        <a href="@base/index.html" id="nav-gallery">Gallery</a>
+        <a href="@base/playground.html" id="nav-playground">Playground</a>
+        <a href="https://github.com/unpredictable126/mathscene" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="ms-root"></div>
+  </main>
+  <script id="ms-examples" type="application/json">/* @examples */</script>
+  <script id="ms-scene" type="application/json">/* @scene */</script>
+  <script id="ms-runtime">/* @js */</script>
+  <script>
+    (function () {
+      var root = document.getElementById('ms-root');
+      var sceneTag = document.getElementById('ms-scene');
+      var exTag = document.getElementById('ms-examples');
+      var rawSceneText = sceneTag && sceneTag.textContent ? sceneTag.textContent.trim() : '';
+      var examples = {};
+      try { if (exTag && exTag.textContent.trim() !== '/* @examples */') examples = JSON.parse(exTag.textContent); } catch (e) {}
+
+      function decodeB64Url(str) {
+        var b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4) b64 += '=';
+        var bin = atob(b64);
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return JSON.parse(new TextDecoder().decode(bytes));
+      }
+
+      var hash = new URLSearchParams(location.hash.replace(/^#/, ''));
+      var scene = null;
+      if (rawSceneText && rawSceneText !== 'null' && rawSceneText !== '/* @scene */') {
+        try { scene = JSON.parse(rawSceneText); } catch (e) {}
+        var tb = document.getElementById('ms-topbar');
+        if (tb && window.__MS_STANDALONE__) tb.hidden = true;
+      } else if (hash.get('s')) {
+        try { scene = decodeB64Url(hash.get('s')); } catch (e) {}
+      } else {
+        var exName = hash.get('ex') || 'stationary-points';
+        scene = examples[exName] || examples['stationary-points'] || Object.values(examples)[0] || null;
+      }
+
+      var initialParams = {};
+      if (scene && scene.params) {
+        Object.keys(scene.params).forEach(function (k) {
+          var v = Number(hash.get(k));
+          if (hash.has(k) && Number.isFinite(v)) initialParams[k] = v;
+        });
+      }
+      var lang = hash.get('lang') === 'zh' ? 'zh' : (hash.get('lang') === 'en' ? 'en' : (scene && scene.lang) || 'en');
+      var step = hash.has('step') ? Number(hash.get('step')) : -1;
+
+      function updateNavLang(l) {
+        var t = window.MathScene.I18N[l] || window.MathScene.I18N.en;
+        var sb = document.getElementById('ms-subbrand');
+        var ng = document.getElementById('nav-gallery');
+        var np = document.getElementById('nav-playground');
+        if (sb) sb.textContent = t.subbrand;
+        if (ng) ng.textContent = t.gallery;
+        if (np) np.textContent = t.playground;
+      }
+
+      if (scene) {
+        updateNavLang(lang);
+        document.title = window.MathScene.pickText(scene.title, lang) + ' — MathScene';
+        window.MathScene.mount(root, scene, {
+          lang: lang,
+          initialParams: initialParams,
+          initialStep: Number.isFinite(step) ? step : -1,
+          onLangChange: updateNavLang,
+          onShare: function (st) {
+            var p = new URLSearchParams();
+            if (hash.get('ex')) p.set('ex', hash.get('ex'));
+            Object.keys(st.values).forEach(function (k) { p.set(k, String(st.values[k])); });
+            p.set('lang', st.lang);
+            if (st.stepIdx >= 0) p.set('step', String(st.stepIdx));
+            location.hash = '#' + p.toString();
+            if (navigator.clipboard) navigator.clipboard.writeText(location.href).catch(function () {});
+          },
+          onDownload: function (sc, l) {
+            var html = window.MathScene.exportStandaloneHTML(rawSceneText && rawSceneText !== '/* @scene */' ? JSON.parse(rawSceneText) : scene, l);
+            var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = (hash.get('ex') || 'mathscene') + '.html';
+            a.click();
+            setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

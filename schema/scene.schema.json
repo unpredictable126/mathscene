@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mathscene.dev/scene.schema.json",
+  "title": "MathScene v1",
+  "type": "object",
+  "required": ["mathscene", "title", "component"],
+  "additionalProperties": false,
+  "properties": {
+    "mathscene": { "const": 1 },
+    "title": { "$ref": "#/$defs/i18nText" },
+    "description": { "$ref": "#/$defs/i18nText" },
+    "lang": { "enum": ["en", "zh"] },
+    "view": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "x": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+        "y": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
+      }
+    },
+    "params": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["min", "max"],
+        "additionalProperties": false,
+        "properties": {
+          "min": { "type": "number" },
+          "max": { "type": "number" },
+          "step": { "type": "number", "exclusiveMinimum": 0 },
+          "value": { "type": "number" },
+          "label": { "$ref": "#/$defs/i18nText" },
+          "animate": { "type": "boolean" }
+        }
+      }
+    },
+    "component": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "enum": ["tangent", "secant", "riemann", "taylor", "unitCircle", "epsilonDelta", "linearMap", "clt"]
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["text"],
+        "additionalProperties": false,
+        "properties": {
+          "text": { "$ref": "#/$defs/i18nText" },
+          "set": { "type": "object", "additionalProperties": { "type": "number" } }
+        }
+      }
+    },
+    "quiz": {
+      "type": "object",
+      "required": ["question", "choices", "answer"],
+      "additionalProperties": false,
+      "properties": {
+        "question": { "$ref": "#/$defs/i18nText" },
+        "choices": { "type": "array", "minItems": 2, "maxItems": 6, "items": { "$ref": "#/$defs/i18nText" } },
+        "answer": { "type": "integer", "minimum": 0 },
+        "explain": { "$ref": "#/$defs/i18nText" }
+      }
+    }
+  },
+  "$defs": {
+    "i18nText": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "en": { "type": "string" },
+            "zh": { "type": "string" }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "mathscene": 1,
+  "title": {
+    "en": "Taylor Series Approximation",
+    "zh": "泰勒展开逐项逼近"
+  },
+  "description": {
+    "en": "Match derivatives of sin(x) at x = 0 up to order n. Watch the polynomial hug sin(x) over a wider interval as n grows.",
+    "zh": "在 x = 0 处匹配 sin(x) 的各阶导数。随着阶数 n 提高，观察泰勒多项式在越来越宽的区间上贴合原函数。"
+  },
+  "lang": "en",
+  "view": {
+    "x": [-6.5, 6.5],
+    "y": [-2.2, 2.2]
+  },
+  "params": {
+    "n": {
+      "min": 1,
+      "max": 15,
+      "step": 1,
+      "value": 3,
+      "label": { "en": "order n", "zh": "阶数 n" },
+      "animate": true
+    }
+  },
+  "component": {
+    "type": "taylor",
+    "fn": "sin(x)",
+    "center": 0,
+    "order": "n",
+    "probe": 2,
+    "why": {
+      "en": "The kth Taylor coefficient is f^(k)(0) / k!. Because sin(x) is odd, all even-order derivatives at 0 vanish, so P₂ₙ(x) = P₂ₙ₋₁(x).",
+      "zh": "第 k 项泰勒系数为 f^(k)(0) / k!。由于 sin(x) 是奇函数，它在 0 处的所有偶数阶导数都为 0，因此提高到偶数阶时多项式不会改变。"
+    }
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "At n = 1, P₁(x) = x is just the tangent line at 0.",
+        "zh": "n = 1 时，P₁(x) = x 就是原点处的切线。"
+      },
+      "set": { "n": 1 }
+    },
+    {
+      "text": {
+        "en": "At n = 5, x − x³/6 + x⁵/120 tracks sin(x) closely past x = 2.",
+        "zh": "n = 5 时，x − x³/6 + x⁵/120 在 x = 2 附近已经非常贴近 sin(x)。"
+      },
+      "set": { "n": 5 }
+    },
+    {
+      "text": {
+        "en": "At n = 11, the error at x = 2 becomes virtually zero.",
+        "zh": "n = 11 时，探测点 x = 2 处的误差几乎降为 0。"
+      },
+      "set": { "n": 11 }
+    }
+  ],
+  "quiz": {
+    "question": {
+      "en": "Why does increasing the Taylor order of sin(x) at 0 from n = 3 to n = 4 not change the curve?",
+      "zh": "为什么 sin(x) 在 x = 0 处的泰勒展开从 n = 3 升到 n = 4 时曲线完全不变？"
+    },
+    "choices": [
+      { "en": "The 4th derivative of sin(x) at 0 is 0", "zh": "sin(x) 在 0 处的 4 阶导数为 0" },
+      { "en": "Taylor polynomials only use even powers", "zh": "泰勒多项式只含偶次幂" },
+      { "en": "4! is too large to draw", "zh": "4! 太大导致无法绘制" }
+    ],
+    "answer": 0,
+    "explain": {
+      "en": "The 4th derivative of sin(x) is sin(x), which equals 0 at x = 0.",
+      "zh": "sin(x) 的 4 阶导数仍是 sin(x)，在 x = 0 处值为 0。"
+    }
+  }
+}

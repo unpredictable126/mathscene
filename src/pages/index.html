@@ -1,0 +1,119 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MathScene — Verified Interactive Math Visuals</title>
+  <style id="ms-style">/* @css */</style>
+  <style>
+    .ex-thumb-wrap{position:relative;width:100%;height:145px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--blue-soft);display:flex;align-items:center;justify-content:center}
+    .ex-thumb-wrap img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+    .ex-thumb-fallback{font:700 14px/1.2 var(--mono);color:var(--blue-ink);padding:8px 14px;border-radius:8px;background:#fff;border:1px solid #d2def8}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap top-inner">
+      <a class="identity" href="index.html">
+        <span class="logo" aria-hidden="true">∫</span>
+        <strong>MathScene</strong>
+        <span class="subbrand" id="ms-subbrand">Verified Math Visuals</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" aria-current="page" id="nav-gallery">Gallery</a>
+        <a href="playground.html" id="nav-playground">Playground</a>
+        <a href="https://github.com/unpredictable126/mathscene" target="_blank" rel="noopener">GitHub</a>
+        <button type="button" class="button outline" id="ms-lang-btn">中文</button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <h1 id="hero-title">AI writes the scene, code does the math.</h1>
+      <p class="hero-sub" id="hero-sub">Any AI outputs a compact JSON scene. MathScene parses, differentiates, analyzes, and renders deterministic interactive SVG visuals — zero hallucinations, zero API keys, works offline in a single HTML file.</p>
+      <div class="hero-cta">
+        <a class="button primary" href="playground.html" id="cta-pg">Open Playground</a>
+        <a class="button outline" href="scene.html#ex=stationary-points" id="cta-demo">Launch First Demo</a>
+        <a class="button dark" href="https://github.com/unpredictable126/mathscene" target="_blank" rel="noopener">Star on GitHub</a>
+      </div>
+    </section>
+    <section>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
+  </main>
+  <script id="ms-examples" type="application/json">/* @examples */</script>
+  <script id="ms-runtime">/* @js */</script>
+  <script>
+    (function () {
+      var examples = JSON.parse(document.getElementById('ms-examples').textContent);
+      var grid = document.getElementById('gallery-grid');
+      var langBtn = document.getElementById('ms-lang-btn');
+      var lang = (new URLSearchParams(location.hash.replace(/^#/, ''))).get('lang') === 'zh' ? 'zh' : 'en';
+
+      var copy = {
+        en: {
+          subbrand: 'Verified Math Visuals',
+          gallery: 'Gallery',
+          playground: 'Playground',
+          heroTitle: 'AI writes the scene, code does the math.',
+          heroSub: 'Any AI outputs a compact JSON scene. MathScene parses, differentiates, analyzes, and renders deterministic interactive SVG visuals — zero hallucinations, zero API keys, works offline in a single HTML file.',
+          ctaPg: 'Open Playground',
+          ctaDemo: 'Launch First Demo',
+          openBtn: 'Explore',
+          langSwitch: '中文'
+        },
+        zh: {
+          subbrand: '可验证数学可视化',
+          gallery: '示例库',
+          playground: '演练场',
+          heroTitle: 'AI 写场景，代码算数学。',
+          heroSub: '任意 AI 只需输出一份精简 JSON 场景配置，MathScene 负责解析、求导、数值分析与 SVG 渲染——零幻觉、免密钥、单文件离线可用。',
+          ctaPg: '打开演练场',
+          ctaDemo: '体验第一个示例',
+          openBtn: '打开实验',
+          langSwitch: 'EN'
+        }
+      };
+
+      function render() {
+        var c = copy[lang];
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+        document.getElementById('ms-subbrand').textContent = c.subbrand;
+        document.getElementById('nav-gallery').textContent = c.gallery;
+        document.getElementById('nav-playground').textContent = c.playground;
+        document.getElementById('hero-title').textContent = c.heroTitle;
+        document.getElementById('hero-sub').textContent = c.heroSub;
+        document.getElementById('cta-pg').textContent = c.ctaPg;
+        document.getElementById('cta-demo').textContent = c.ctaDemo;
+        langBtn.textContent = c.langSwitch;
+
+        grid.innerHTML = '';
+        Object.keys(examples).forEach(function (name) {
+          var ex = examples[name];
+          var card = document.createElement('article');
+          card.className = 'panel ex-card';
+          var title = window.MathScene.pickText(ex.title, lang);
+          var desc = window.MathScene.pickText(ex.description, lang);
+          var compType = ex.component && ex.component.type ? ex.component.type : 'scene';
+          card.innerHTML =
+            '<div class="ex-thumb-wrap">' +
+              '<img src="assets/thumbs/' + name + '.png" alt="' + title.replace(/"/g, '&quot;') + '" onerror="this.style.display=\'none\';this.nextElementSibling.hidden=false;">' +
+              '<span class="ex-thumb-fallback" hidden>' + compType + '</span>' +
+            '</div>' +
+            '<span class="ex-badge">' + compType + '</span>' +
+            '<h3>' + title + '</h3>' +
+            '<p>' + desc + '</p>' +
+            '<a class="button soft" href="scene.html#ex=' + encodeURIComponent(name) + '&lang=' + lang + '">' + c.openBtn + ' →</a>';
+          grid.appendChild(card);
+        });
+      }
+
+      langBtn.addEventListener('click', function () {
+        lang = lang === 'en' ? 'zh' : 'en';
+        render();
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>

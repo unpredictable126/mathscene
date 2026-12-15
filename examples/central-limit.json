@@ -1,0 +1,69 @@
+{
+  "mathscene": 1,
+  "title": {
+    "en": "Central Limit Theorem",
+    "zh": "中心极限定理"
+  },
+  "description": {
+    "en": "Average n fair dice rolls across 2,000 trials. Even though a single die is flat, the sample mean rapidly approaches a Normal bell curve.",
+    "zh": "对 2,000 组掷骰子试验求每次 n 颗骰子的均值。尽管单颗骰子是均匀分布，样本均值仍迅速收敛到正态分布钟形曲线。"
+  },
+  "lang": "en",
+  "view": {
+    "x": [1, 6],
+    "y": [0, 1.5]
+  },
+  "params": {
+    "n": {
+      "min": 1,
+      "max": 30,
+      "step": 1,
+      "value": 2,
+      "label": { "en": "sample size n", "zh": "样本量 n" },
+      "animate": true
+    }
+  },
+  "component": {
+    "type": "clt",
+    "distribution": "dice",
+    "n": "n",
+    "samples": 2000,
+    "seed": 42,
+    "why": {
+      "en": "By the Central Limit Theorem, the mean of n i.i.d. variables with mean μ and standard deviation σ approaches N(μ, σ²/n). Its spread shrinks as 1/√n.",
+      "zh": "根据中心极限定理，n 个独立同分布随机变量（均值 μ、标准差 σ）的样本均值近似服从正态分布 N(μ, σ²/n)，其标准误按 1/√n 缩小。"
+    }
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "At n = 1, the histogram is flat across 1–6 (uniform discrete distribution).",
+        "zh": "n = 1 时，直方图在 1–6 上几乎平坦（单颗骰子的均匀分布）。"
+      },
+      "set": { "n": 1 }
+    },
+    {
+      "text": {
+        "en": "At n = 12, the bell curve emerges clearly around μ = 3.50.",
+        "zh": "n = 12 时，样本均值明显聚拢在 μ = 3.50 周围，形成清晰的钟形曲线。"
+      },
+      "set": { "n": 12 }
+    }
+  ],
+  "quiz": {
+    "question": {
+      "en": "If you multiply the sample size n by 4, what happens to the standard error σ/√n?",
+      "zh": "如果把样本量 n 扩大到原来的 4 倍，标准误 σ/√n 会如何变化？"
+    },
+    "choices": [
+      { "en": "It is cut in half (1/2)", "zh": "缩小为原来的一半（1/2）" },
+      { "en": "It becomes 4 times smaller (1/4)", "zh": "缩小为原来的 1/4" },
+      { "en": "It stays the same", "zh": "保持不变" }
+    ],
+    "answer": 0,
+    "explain": {
+      "en": "Because the denominator is √n, √4 = 2, so the standard error halves.",
+      "zh": "因为分母是 √n，√4 = 2，所以标准误变为原来的一半。"
+    }
+  }
+}

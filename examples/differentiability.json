@@ -1,0 +1,69 @@
+{
+  "mathscene": 1,
+  "title": {
+    "en": "Continuity vs. Differentiability",
+    "zh": "连续与可导"
+  },
+  "description": {
+    "en": "Both f(x) = x² and g(x) = |x| are continuous at 0. Switch to \"Compare slopes\" and drag h → 0 to see why |x| has a corner.",
+    "zh": "f(x) = x² 与 g(x) = |x| 在 0 处都连续。切换到“看斜率”并把 h 拖到 0，观察为什么 |x| 在尖点处不可导。"
+  },
+  "lang": "en",
+  "view": {
+    "x": [-1.45, 1.45],
+    "y": [-0.6, 1.6]
+  },
+  "params": {
+    "h": {
+      "min": 0,
+      "max": 1,
+      "step": 0.01,
+      "value": 0.7,
+      "label": { "en": "h", "zh": "h" },
+      "animate": true
+    }
+  },
+  "component": {
+    "type": "secant",
+    "fn": ["x^2", "abs(x)"],
+    "x0": 0,
+    "h": "h",
+    "view": "height",
+    "why": {
+      "en": "Continuity checks if left and right function values meet at 0 (both do). Differentiability checks if left and right secant slopes converge to the same limit: for x² both approach 0; for |x| they stay −1 and +1.",
+      "zh": "连续性看左右函数值是否趋于同一点（两者都满足）；可导性看左右割线斜率是否趋于同一极限：x² 的左右斜率都趋于 0，而 |x| 始终是 −1 与 +1，因此不可导。"
+    }
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "First compare heights as h shrinks toward 0: both x² and |x| meet at (0, 0).",
+        "zh": "先在“看高度”下把 h 缩小到 0：x² 和 |x| 的左右函数值都趋于 0。"
+      },
+      "set": { "h": 0.6 }
+    },
+    {
+      "text": {
+        "en": "Now switch to \"Compare slopes\" and drag h → 0: |x| keeps slopes −1 and +1.",
+        "zh": "切换到“看斜率”并令 h → 0：|x| 的左右斜率始终保持 −1 和 +1。"
+      },
+      "set": { "h": 0 }
+    }
+  ],
+  "quiz": {
+    "question": {
+      "en": "Is g(x) = |x − 1| differentiable at x = 1?",
+      "zh": "函数 g(x) = |x − 1| 在 x = 1 处可导吗？"
+    },
+    "choices": [
+      { "en": "Yes, because it is continuous at x = 1", "zh": "可导，因为它在 x = 1 处连续" },
+      { "en": "No, left slope is −1 and right slope is +1", "zh": "不可导，左导数为 −1 而右导数为 +1" },
+      { "en": "Yes, its derivative is 0", "zh": "可导，导数为 0" }
+    ],
+    "answer": 1,
+    "explain": {
+      "en": "Shifting |x| to |x − 1| moves the corner to x = 1; left and right derivatives still disagree.",
+      "zh": "把 |x| 平移成 |x − 1| 只是把尖点移到了 x = 1，左右导数依然不相等。"
+    }
+  }
+}

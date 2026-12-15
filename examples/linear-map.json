@@ -1,0 +1,74 @@
+{
+  "mathscene": 1,
+  "title": {
+    "en": "2D Linear Transformations",
+    "zh": "二维线性变换"
+  },
+  "description": {
+    "en": "Adjust matrix entries to shear, scale, or flip space. Watch the unit square area (determinant) and real eigenvectors update live.",
+    "zh": "调节矩阵元素对平面进行错切、缩放或翻转。实时观察单位正方形面积（行列式）与实特征向量的变化。"
+  },
+  "lang": "en",
+  "view": {
+    "x": [-3, 3],
+    "y": [-3, 3]
+  },
+  "params": {
+    "b": {
+      "min": -2,
+      "max": 2,
+      "step": 0.05,
+      "value": 1,
+      "label": { "en": "shear b", "zh": "错切系数 b" },
+      "animate": true
+    },
+    "d": {
+      "min": -2,
+      "max": 2,
+      "step": 0.05,
+      "value": 1,
+      "label": { "en": "scale d", "zh": "纵向缩放 d" },
+      "animate": false
+    }
+  },
+  "component": {
+    "type": "linearMap",
+    "matrix": [[1, "b"], [0, "d"]],
+    "why": {
+      "en": "Columns of [[a,b],[c,d]] tell you where î = (1,0) and ĵ = (0,1) land. The signed area of the transformed unit square is det = ad − bc; negative det means orientation flipped.",
+      "zh": "矩阵 [[a,b],[c,d]] 的两列分别代表基向量 î 与 ĵ 变换后的位置。变换后单位正方形的有向面积就是行列式 det = ad − bc；负号表示平面定向被翻转。"
+    }
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "With b = 1, d = 1, this is a horizontal shear: det stays 1 even though the square leans.",
+        "zh": "当 b = 1, d = 1 时是水平错切：正方形变斜了，但面积（行列式）仍保持 1。"
+      },
+      "set": { "b": 1, "d": 1 }
+    },
+    {
+      "text": {
+        "en": "Set d = −1: the determinant becomes −1, flipping the orientation of the basis.",
+        "zh": "令 d = −1：行列式变为 −1，基向量的定向发生翻转。"
+      },
+      "set": { "b": 0, "d": -1 }
+    }
+  ],
+  "quiz": {
+    "question": {
+      "en": "When d = 0 in [[1, b], [0, d]], what happens to the 2D plane?",
+      "zh": "当 [[1, b], [0, d]] 中的 d = 0 时，二维平面会发生什么？"
+    },
+    "choices": [
+      { "en": "It collapses onto a 1D line (area = 0)", "zh": "整个平面坍缩到一条直线上（面积 = 0）" },
+      { "en": "It rotates by 90 degrees", "zh": "平面逆时针旋转 90 度" },
+      { "en": "Area doubles", "zh": "面积翻倍" }
+    ],
+    "answer": 0,
+    "explain": {
+      "en": "det = 1·0 − b·0 = 0, so both basis vectors become collinear and all 2D area collapses to 0.",
+      "zh": "行列式 det = 1·0 − b·0 = 0，两个基向量共线，所有二维面积都坍缩为 0。"
+    }
+  }
+}

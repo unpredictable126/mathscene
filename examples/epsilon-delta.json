@@ -1,0 +1,68 @@
+{
+  "mathscene": 1,
+  "title": {
+    "en": "Epsilon-Delta Limit Definition",
+    "zh": "ε-δ 极限定义"
+  },
+  "description": {
+    "en": "f(x) = (x² − 1)/(x − 1) has a hole at x = 1, yet its limit is 2. Shrink ε and watch MathScene compute the largest valid δ.",
+    "zh": "f(x) = (x² − 1)/(x − 1) 在 x = 1 处有空心断点，但极限仍是 2。缩小 ε，观察系统自动算出的最大有效 δ。"
+  },
+  "lang": "en",
+  "view": {
+    "x": [-0.5, 2.5],
+    "y": [0.2, 3.8]
+  },
+  "params": {
+    "eps": {
+      "min": 0.05,
+      "max": 1,
+      "step": 0.01,
+      "value": 0.5,
+      "label": { "en": "ε", "zh": "ε" },
+      "animate": true
+    }
+  },
+  "component": {
+    "type": "epsilonDelta",
+    "fn": "(x^2 - 1)/(x - 1)",
+    "at": 1,
+    "epsilon": "eps",
+    "why": {
+      "en": "The ε-δ definition only checks 0 < |x − a| < δ, intentionally ignoring x = a. Away from x = 1, (x² − 1)/(x − 1) = x + 1, so |f(x) − 2| = |x − 1| < ε whenever δ ≤ ε.",
+      "zh": "ε-δ 定义只要求 0 < |x − a| < δ，刻意排除了 x = a 本身。在 x ≠ 1 时，(x² − 1)/(x − 1) = x + 1，因此只要 δ ≤ ε 就能保证 |f(x) − 2| < ε。"
+    }
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "With ε = 0.50, any x within δ = 0.50 of 1 (excluding 1) stays inside the green L ± ε band.",
+        "zh": "当 ε = 0.50 时，1 附近 δ = 0.50 范围内的 x（除 1 外）都落在绿色 L ± ε 带内。"
+      },
+      "set": { "eps": 0.5 }
+    },
+    {
+      "text": {
+        "en": "Shrink ε to 0.15: δ automatically shrinks to 0.15 so the curve never exits the narrower band.",
+        "zh": "把 ε 缩小到 0.15：δ 也随之缩小到 0.15，确保曲线不会超出更窄的带域。"
+      },
+      "set": { "eps": 0.15 }
+    }
+  ],
+  "quiz": {
+    "question": {
+      "en": "Does f(1) need to exist for lim(x → 1) f(x) to equal 2?",
+      "zh": "要使 lim(x → 1) f(x) = 2 成立，f(1) 必须有定义吗？"
+    },
+    "choices": [
+      { "en": "No — the limit depends only on values near 1", "zh": "不需要——极限只取决于 1 附近的函数值" },
+      { "en": "Yes — f(1) must equal 2", "zh": "必须——f(1) 必须等于 2" },
+      { "en": "Yes — f(1) must be finite", "zh": "必须——f(1) 必须是有限数" }
+    ],
+    "answer": 0,
+    "explain": {
+      "en": "Limits examine 0 < |x − 1| < δ, so the value (or hole) at x = 1 itself does not affect the limit.",
+      "zh": "极限考察的是 0 < |x − 1| < δ，因此 x = 1 处是否有定义或取值多少都不影响极限。"
+    }
+  }
+}
