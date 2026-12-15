@@ -17,5 +17,5 @@
 - [x] Remaining 6 components (`riemann`, `taylor`, `unitCircle`, `epsilonDelta`, `linearMap`, `clt`) + 8 bilingual examples
 - [x] Gallery, Playground, CLI, JSON Schema, 20 unit tests + Playwright `browser.cjs` + Checkpoint 2 polish
 - [x] Agent Skill, Chat Prompts, `README.md`, `README.zh-CN.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `AGENTS.md`, CI workflow, `demo.gif`
-- [ ] Checkpoint 3 review
-- [ ] Install `gh`, user auth, push to GitHub, enable Pages, verify live URL
+- [x] Checkpoint 3 review
+- [x] Install `gh`, user auth, push to GitHub, enable Pages, verify live URL

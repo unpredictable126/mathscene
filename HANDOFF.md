@@ -23,3 +23,13 @@ Append-only log for continuity between Antigravity (planning/initial build) and 
 - **Role**: Antigravity executor
 - **Files added**: `skills/mathscene/{SKILL.md,references/scene-format.md}`, `prompts/chat-prompt.{en,zh}.md`, `README.md`, `README.zh-CN.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `AGENTS.md`, `PLAN.md`, `HANDOFF.md`, `.github/workflows/test.yml`, `tests/gif.cjs`, `docs/assets/demo.gif`.
 - **Verification**: Rebuilt `dist/` and `docs/` with embedded prompts; 20/20 unit tests + `tests/browser.cjs` pass; `demo.gif` generated and verified under 3 MB.
+
+---
+
+### 2026-12-15 — Phase 4: Published v0.1.0 to GitHub & GitHub Pages
+- **Role**: Antigravity executor
+- **Repository**: `https://github.com/unpredictable126/mathscene`
+- **Live Demo (Pages)**: `https://unpredictable126.github.io/mathscene/`
+- **Playground**: `https://unpredictable126.github.io/mathscene/playground.html`
+- **Release**: `https://github.com/unpredictable126/mathscene/releases/tag/v0.1.0`
+- **Verification**: Replaced `<OWNER>` with `unpredictable126`, rebuilt `dist/` and `docs/` (`git diff --exit-code docs dist` clean), 20/20 unit tests and Playwright `tests/browser.cjs` passed, pushed `main` and `v0.1.0` tag, enabled GitHub Pages on `main:/docs`.
